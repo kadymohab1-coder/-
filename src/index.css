@@ -1,0 +1,1603 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-burgundy-950: #160409;
+  --color-burgundy-900: #23080e;
+  --color-burgundy-800: #370e17;
+  --color-burgundy-700: #4d1522;
+  --color-brown-950: #1e100a;
+  --color-brown-900: #2d1810;
+  --color-brown-800: #43261a;
+  --color-brown-700: #5c3826;
+  --color-cream-50: #fcf8f0;
+  --color-cream-100: #f5eddd;
+  --color-cream-200: #e9dbc1;
+  --color-cream-300: #d6c09a;
+  --color-gold-200: #f2dfa8;
+  --color-gold-300: #e7c97f;
+  --color-gold-400: #d4af5a;
+  --color-gold-500: #b88f39;
+  --color-gold-600: #8f6b24;
+  --color-gold-700: #6d4f16;
+
+  --font-display: "Amiri", Georgia, serif;
+  --font-sans: "Cairo", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --canvas-bg: #f5eddd;
+  --canvas-glow-1: rgba(212, 175, 90, 0.2);
+  --canvas-glow-2: rgba(77, 21, 34, 0.08);
+  --surface-card: #fcf8f0;
+  --surface-card-alt: #f7f0e1;
+  --surface-soft: #ede1ca;
+  --surface-header: rgba(245, 237, 221, 0.94);
+  --text-main: #260a10;
+  --text-muted: #5b3828;
+  --text-accent: #825e17;
+  --border-gold: rgba(143, 107, 36, 0.28);
+  --border-gold-strong: rgba(143, 107, 36, 0.56);
+  --shadow-card: 0 4px 18px -6px rgba(45, 24, 16, 0.12), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+  --shadow-elevated: 0 12px 32px -12px rgba(45, 24, 16, 0.24), 0 1px 0 rgba(255, 255, 255, 0.65) inset;
+  --lattice-opacity: 0.07;
+}
+
+.dark {
+  --canvas-bg: #160409;
+  --canvas-glow-1: rgba(92, 24, 38, 0.56);
+  --canvas-glow-2: rgba(67, 38, 26, 0.44);
+  --surface-card: #250910;
+  --surface-card-alt: #2b0d14;
+  --surface-soft: #35111a;
+  --surface-header: rgba(22, 4, 9, 0.94);
+  --text-main: #f6efe1;
+  --text-muted: #d8c4a0;
+  --text-accent: #e7c97f;
+  --border-gold: rgba(212, 175, 90, 0.24);
+  --border-gold-strong: rgba(212, 175, 90, 0.54);
+  --shadow-card: 0 8px 24px -10px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(231, 201, 127, 0.09) inset;
+  --shadow-elevated: 0 16px 40px -14px rgba(0, 0, 0, 0.68), 0 1px 0 rgba(231, 201, 127, 0.14) inset;
+  --lattice-opacity: 0.085;
+}
+
+@layer base {
+  html {
+    background-color: var(--canvas-bg);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--canvas-bg);
+    color: var(--text-main);
+    background-image:
+      radial-gradient(ellipse 85% 45% at 50% 0%, var(--canvas-glow-1) 0%, transparent 72%),
+      radial-gradient(ellipse 65% 45% at 50% 100%, var(--canvas-glow-2) 0%, transparent 78%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  @media (max-width: 768px) {
+    body {
+      background-attachment: scroll;
+    }
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #d4af5a;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ===== Typography Helpers ===== */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-quran {
+  font-family: var(--font-display);
+  line-height: 2.3;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f2dfa8 0%, #d4af5a 52%, #b88f39 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ===== Heritage Surfaces & Borders ===== */
+.heritage-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-card);
+}
+
+.heritage-card-elevated {
+  background: linear-gradient(160deg, var(--surface-card) 0%, var(--surface-card-alt) 100%);
+  border: 1px solid var(--border-gold-strong);
+  box-shadow: var(--shadow-elevated);
+}
+
+.heritage-card-soft {
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border-gold);
+}
+
+.heritage-header-surface {
+  background-color: var(--surface-header);
+  border-color: var(--border-gold);
+  box-shadow: 0 4px 20px -12px rgba(0, 0, 0, 0.35);
+}
+
+.heritage-btn-primary {
+  background: var(--btn-primary-bg, linear-gradient(135deg, #45121f 0%, #2d0b13 100%));
+  color: var(--btn-primary-text, #f2dfa8);
+  border: 1px solid var(--btn-primary-border, rgba(212, 175, 90, 0.52));
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.14) inset;
+  transition: transform 140ms ease, border-color 160ms ease, filter 160ms ease;
+}
+
+.heritage-btn-primary:hover {
+  border-color: var(--border-gold-strong);
+  filter: brightness(1.08);
+}
+
+.heritage-btn-primary:active {
+  transform: scale(0.985);
+}
+
+.heritage-btn-gold {
+  background: var(--btn-accent-bg, linear-gradient(135deg, #e7c97f 0%, #c69a42 100%));
+  color: var(--btn-accent-text, #1f060c);
+  border: 1px solid var(--btn-accent-border, rgba(242, 223, 168, 0.65));
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.35);
+  transition: transform 140ms ease, filter 160ms ease;
+}
+
+.heritage-btn-gold:hover {
+  filter: brightness(1.06);
+}
+
+.heritage-btn-gold:active {
+  transform: scale(0.985);
+}
+
+.heritage-btn-secondary {
+  background-color: var(--surface-soft);
+  color: var(--text-main);
+  border: 1px solid var(--border-gold);
+  transition: transform 140ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.heritage-btn-secondary:hover {
+  border-color: var(--border-gold-strong);
+}
+
+.heritage-btn-secondary:active {
+  transform: scale(0.985);
+}
+
+.heritage-tab-active {
+  background: var(--tab-active-bg, linear-gradient(135deg, #42111d 0%, #2a0a12 100%));
+  color: var(--tab-active-text, #f0d797);
+  border-color: var(--tab-active-border, rgba(212, 175, 90, 0.65));
+  box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== Islamic Geometric Patterns ===== */
+.islamic-lattice-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b88f39' stroke-opacity='0.11' stroke-width='0.8'%3E%3Cpath d='M36 4 L44 28 L68 36 L44 44 L36 68 L28 44 L4 36 L28 28 Z'/%3E%3Cpath d='M16 16 L56 16 L56 56 L16 56 Z' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3Ccircle cx='36' cy='36' r='1.5' fill='%23b88f39' fill-opacity='0.14'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
+}
+
+.islamic-star-band {
+  background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e7c97f' stroke-opacity='0.12' stroke-width='0.85'%3E%3Cpath d='M24 2 L29 19 L46 24 L29 29 L24 46 L19 29 L2 24 L19 19 Z'/%3E%3Crect x='17' y='17' width='14' height='14' transform='rotate(45 24 24)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 48px 48px;
+}
+
+.arch-card-top {
+  border-top-left-radius: 50% 3rem;
+  border-top-right-radius: 50% 3rem;
+}
+
+.arch-section-frame {
+  border-top-left-radius: 2.25rem;
+  border-top-right-radius: 2.25rem;
+  border-bottom-left-radius: 1.25rem;
+  border-bottom-right-radius: 1.25rem;
+}
+
+/* Unique Subtle Section Banner Themes (all within Burgundy / Brown / Gold Heritage) */
+.section-banner-khatma {
+  background: linear-gradient(135deg, #3b0f18 0%, #27130d 55%, #19050a 100%);
+}
+.section-banner-azkar {
+  background: linear-gradient(135deg, #30121a 0%, #3d2115 60%, #1c080d 100%);
+}
+.section-banner-tasbih {
+  background: linear-gradient(135deg, #2d1410 0%, #441621 55%, #1a060b 100%);
+}
+.section-banner-hadith {
+  background: linear-gradient(135deg, #2a1811 0%, #350f19 58%, #1c090e 100%);
+}
+.section-banner-duas {
+  background: linear-gradient(135deg, #3d1220 0%, #2b1510 55%, #17050a 100%);
+}
+.section-banner-prayer {
+  background: linear-gradient(135deg, #29140e 0%, #39101a 55%, #18050a 100%);
+}
+.section-banner-tasks {
+  background: linear-gradient(135deg, #351612 0%, #2e0f17 60%, #19060a 100%);
+}
+.section-banner-settings {
+  background: linear-gradient(135deg, #2a1612 0%, #34101a 55%, #19050a 100%);
+}
+.section-banner-achievements {
+  background: linear-gradient(135deg, #3a121b 0%, #4b2416 52%, #1d080d 100%);
+}
+.section-banner-live {
+  background: linear-gradient(135deg, #2d0d16 0%, #1d1526 52%, #14060b 100%);
+}
+
+/* ===== Subtle Compositor-Only Animations ===== */
+@keyframes heritageFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes lanternSway {
+  0%, 100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.animate-page-enter {
+  animation: heritageFadeUp 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-lantern-sway {
+  transform-origin: top center;
+  animation: lanternSway 5.5s ease-in-out infinite;
+}
+
+.animate-lantern-sway-delayed {
+  transform-origin: top center;
+  animation: lanternSway 6.4s ease-in-out 1.2s infinite;
+}
+
+.animate-star-twinkle {
+  animation: starTwinkle 4s ease-in-out infinite;
+}
+
+/* ===== Safe Area Insets ===== */
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 0px);
+}
+
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top, 0px), 0px);
+}
+
+/* Hide scrollbars nicely on horizontal touch carousels */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Portrait vs compact landscape Android phone layout switching */
+@media (orientation: landscape) and (max-height: 540px) {
+  .mobile-bottom-nav {
+    display: none;
+  }
+  .landscape-side-rail {
+    display: flex;
+  }
+  .app-content-offset {
+    padding-right: 76px;
+    padding-bottom: 1.5rem;
+  }
+  .mobile-top-header {
+    position: relative;
+  }
+}
+
+@media not all and (orientation: landscape) and (max-height: 540px) {
+  .landscape-side-rail {
+    display: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(184, 143, 57, 0.32);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 143, 57, 0.54);
+}
+
+/* ===== Scoped Midnight Navy Identity for Islamic Quiz Section Only ===== */
+body.quiz-mode-active {
+  background-color: #050816 !important;
+  background-image:
+    radial-gradient(ellipse 90% 50% at 80% 0%, rgba(124, 58, 237, 0.24) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 45% at 15% 18%, rgba(37, 99, 235, 0.22) 0%, transparent 62%),
+    radial-gradient(ellipse 70% 45% at 50% 100%, rgba(76, 29, 149, 0.22) 0%, transparent 72%) !important;
+  color: #f1f5ff !important;
+}
+
+body.quiz-mode-active .mobile-top-header,
+body.quiz-mode-active .mobile-bottom-nav,
+body.quiz-mode-active .landscape-side-rail {
+  background-color: rgba(7, 11, 28, 0.88) !important;
+  border-color: rgba(129, 140, 248, 0.2) !important;
+  box-shadow: 0 6px 28px -12px rgba(37, 99, 235, 0.35) !important;
+}
+
+body.quiz-mode-active .mobile-top-header button,
+body.quiz-mode-active .mobile-top-header span,
+body.quiz-mode-active .mobile-bottom-nav button,
+body.quiz-mode-active .landscape-side-rail button {
+  color: #cbd5f5;
+}
+
+body.quiz-mode-active .mobile-bottom-nav button[aria-current="page"],
+body.quiz-mode-active .landscape-side-rail button[aria-current="page"] {
+  color: #60a5fa;
+}
+
+body.quiz-mode-active .mobile-bottom-nav button[aria-current="page"] > span:first-child,
+body.quiz-mode-active .landscape-side-rail button[aria-current="page"] > span:first-child {
+  background: linear-gradient(90deg, #8b5cf6, #38bdf8);
+}
+
+body.quiz-mode-active footer,
+body.quiz-mode-active footer p,
+body.quiz-mode-active footer span,
+body.quiz-mode-active footer a {
+  color: rgba(203, 213, 245, 0.72) !important;
+}
+
+body.quiz-mode-active footer a:hover {
+  color: #7dd3fc !important;
+}
+
+.quiz-universe {
+  font-family: "Readex Pro", "Cairo", system-ui, -apple-system, sans-serif;
+  color: #f1f5ff;
+}
+
+.quiz-universe .quiz-display {
+  font-family: "Readex Pro", "Cairo", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.quiz-glass {
+  background: linear-gradient(155deg, rgba(16, 24, 54, 0.78) 0%, rgba(10, 15, 36, 0.86) 100%);
+  border: 1px solid rgba(148, 163, 255, 0.16);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 18px 44px -22px rgba(2, 6, 23, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset;
+}
+
+.quiz-glass-soft {
+  background: rgba(18, 28, 62, 0.62);
+  border: 1px solid rgba(148, 163, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.quiz-glass-hero {
+  background:
+    radial-gradient(ellipse 75% 85% at 15% 0%, rgba(56, 189, 248, 0.24) 0%, transparent 58%),
+    radial-gradient(ellipse 70% 80% at 92% 100%, rgba(147, 51, 234, 0.3) 0%, transparent 62%),
+    linear-gradient(145deg, rgba(15, 23, 56, 0.94) 0%, rgba(8, 12, 32, 0.96) 100%);
+  border: 1px solid rgba(129, 140, 248, 0.26);
+  box-shadow:
+    0 24px 60px -24px rgba(59, 130, 246, 0.32),
+    0 1px 0 rgba(196, 181, 253, 0.18) inset;
+}
+
+.quiz-daily-card {
+  background:
+    radial-gradient(ellipse 80% 90% at 0% 50%, rgba(56, 189, 248, 0.25) 0%, transparent 58%),
+    linear-gradient(135deg, rgba(88, 28, 135, 0.72) 0%, rgba(30, 58, 138, 0.78) 58%, rgba(15, 23, 58, 0.9) 100%);
+  border: 1px solid rgba(167, 139, 250, 0.34);
+  box-shadow:
+    0 20px 50px -22px rgba(124, 58, 237, 0.48),
+    0 1px 0 rgba(255, 255, 255, 0.12) inset;
+}
+
+.quiz-btn-primary {
+  background: linear-gradient(135deg, #2563eb 0%, #6d28d9 62%, #7c3aed 100%);
+  color: #ffffff;
+  border: 1px solid rgba(196, 181, 253, 0.38);
+  box-shadow:
+    0 12px 28px -12px rgba(59, 130, 246, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.22) inset;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 160ms ease, box-shadow 160ms ease;
+}
+
+.quiz-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow:
+    0 16px 34px -12px rgba(124, 58, 237, 0.75),
+    0 1px 0 rgba(255, 255, 255, 0.28) inset;
+}
+
+.quiz-btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.quiz-btn-ghost {
+  background: rgba(30, 41, 82, 0.65);
+  color: #e2e8ff;
+  border: 1px solid rgba(148, 163, 255, 0.22);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms ease, background-color 160ms ease;
+}
+
+.quiz-btn-ghost:hover:not(:disabled) {
+  border-color: rgba(96, 165, 250, 0.55);
+  background: rgba(37, 52, 102, 0.82);
+}
+
+.quiz-btn-ghost:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.quiz-tab-active {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.38) 0%, rgba(124, 58, 237, 0.42) 100%);
+  color: #ffffff;
+  border-color: rgba(96, 165, 250, 0.58);
+  box-shadow: 0 8px 20px -10px rgba(59, 130, 246, 0.55);
+}
+
+.quiz-category-card {
+  background: linear-gradient(160deg, rgba(16, 25, 56, 0.72) 0%, rgba(9, 14, 34, 0.82) 100%);
+  border: 1px solid rgba(148, 163, 255, 0.14);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.quiz-category-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(96, 165, 250, 0.48);
+  box-shadow: 0 16px 32px -18px rgba(56, 189, 248, 0.38);
+}
+
+.quiz-category-card-active {
+  background: linear-gradient(150deg, rgba(37, 99, 235, 0.24) 0%, rgba(124, 58, 237, 0.28) 100%);
+  border-color: rgba(125, 211, 252, 0.62);
+  box-shadow: 0 14px 32px -16px rgba(124, 58, 237, 0.52);
+}
+
+.quiz-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.quiz-focus-ring:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.quiz-progress-bar {
+  background: linear-gradient(270deg, #38bdf8 0%, #6366f1 52%, #a855f7 100%);
+}
+
+@keyframes quizSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-quiz-in {
+  animation: quizSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.quiz-universe ::-webkit-scrollbar-thumb {
+  background: rgba(96, 165, 250, 0.35);
+}
+.quiz-universe ::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.58);
+}
+
+/* =====================================================================
+ * DISTINCT PER-SECTION VISUAL WORLDS (Home keeps classic Burgundy/Gold)
+ * Each section overrides surface, accent, Tailwind palette tokens,
+ * banner silhouette, pattern, and button identity in both light & dark.
+ * ===================================================================== */
+
+/* Shared typography & ornament shifts for modern vs classic sections */
+body[data-section]:not([data-section="home"]):not([data-section="quiz"]) {
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+/* 1. QURAN — Royal Mosque Emerald & Illuminated Manuscript Gold */
+body[data-section="quran"] {
+  --color-burgundy-950: #041812;
+  --color-burgundy-900: #07261d;
+  --color-burgundy-800: #0d3a2c;
+  --color-burgundy-700: #14523f;
+  --color-brown-950: #0a1f18;
+  --color-brown-900: #102d23;
+  --color-brown-800: #1a4033;
+  --color-brown-700: #295948;
+  --color-cream-50: #f6faf6;
+  --color-cream-100: #ecf4ee;
+  --color-cream-200: #dcebe0;
+  --color-cream-300: #c3dac9;
+  --color-gold-200: #f4e4b2;
+  --color-gold-300: #e2c574;
+  --color-gold-400: #c9a74b;
+  --color-gold-500: #a6842c;
+  --color-gold-600: #7f621b;
+  --color-gold-700: #5c4610;
+  --canvas-bg: #eef5ef;
+  --canvas-glow-1: rgba(16, 120, 88, 0.16);
+  --canvas-glow-2: rgba(201, 167, 75, 0.16);
+  --surface-card: #f9fcf9;
+  --surface-card-alt: #f0f6f1;
+  --surface-soft: #e2eee5;
+  --surface-header: rgba(238, 245, 239, 0.94);
+  --text-main: #09241b;
+  --text-muted: #245242;
+  --text-accent: #7a5c14;
+  --border-gold: rgba(16, 95, 70, 0.24);
+  --border-gold-strong: rgba(16, 95, 70, 0.5);
+  --btn-primary-bg: linear-gradient(135deg, #0c523c 0%, #063022 100%);
+  --btn-primary-text: #f4e4b2;
+  --btn-primary-border: rgba(201, 167, 75, 0.5);
+  --btn-accent-bg: linear-gradient(135deg, #dfbf6a 0%, #b38e32 100%);
+  --btn-accent-text: #062118;
+  --btn-accent-border: rgba(244, 228, 178, 0.65);
+  --tab-active-bg: linear-gradient(135deg, #0d4a36 0%, #062b1f 100%);
+  --tab-active-text: #f4e4b2;
+  --tab-active-border: rgba(201, 167, 75, 0.65);
+}
+.dark body[data-section="quran"] {
+  --canvas-bg: #041712;
+  --canvas-glow-1: rgba(16, 130, 94, 0.36);
+  --canvas-glow-2: rgba(190, 152, 62, 0.18);
+  --surface-card: #08231b;
+  --surface-card-alt: #0b2d23;
+  --surface-soft: #10382c;
+  --surface-header: rgba(4, 23, 18, 0.93);
+  --text-main: #edf6ee;
+  --text-muted: #b6d6c7;
+  --text-accent: #e6c978;
+  --border-gold: rgba(52, 211, 153, 0.22);
+  --border-gold-strong: rgba(226, 197, 116, 0.52);
+  --shadow-card: 0 10px 28px -12px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(52, 211, 153, 0.1) inset;
+}
+body[data-section="quran"] .section-banner-shell {
+  background: linear-gradient(135deg, #0a4230 0%, #06261c 58%, #041711 100%) !important;
+  border-color: rgba(226, 197, 116, 0.45) !important;
+}
+
+/* 2. KHATMA — Royal Sapphire Sky & Luminous Silver */
+body[data-section="khatma"] {
+  --color-burgundy-950: #051126;
+  --color-burgundy-900: #0a1f44;
+  --color-burgundy-800: #123166;
+  --color-burgundy-700: #1c468f;
+  --color-brown-950: #081529;
+  --color-brown-900: #0f2447;
+  --color-brown-800: #1b3664;
+  --color-brown-700: #335285;
+  --color-cream-50: #f5f9ff;
+  --color-cream-100: #ebf2fc;
+  --color-cream-200: #d8e6f8;
+  --color-cream-300: #bdd3f0;
+  --color-gold-200: #dbeafe;
+  --color-gold-300: #93c5fd;
+  --color-gold-400: #60a5fa;
+  --color-gold-500: #3b82f6;
+  --color-gold-600: #2563eb;
+  --color-gold-700: #1d4ed8;
+  --canvas-bg: #eef4fc;
+  --canvas-glow-1: rgba(37, 99, 235, 0.18);
+  --canvas-glow-2: rgba(96, 165, 250, 0.14);
+  --surface-card: #f8fbff;
+  --surface-card-alt: #eef4fd;
+  --surface-soft: #e0ebfa;
+  --surface-header: rgba(238, 244, 252, 0.94);
+  --text-main: #0b1e3f;
+  --text-muted: #304d7e;
+  --text-accent: #1d4ed8;
+  --border-gold: rgba(37, 99, 235, 0.22);
+  --border-gold-strong: rgba(37, 99, 235, 0.48);
+  --btn-primary-bg: linear-gradient(135deg, #1d4ed8 0%, #0f2b66 100%);
+  --btn-primary-text: #eff6ff;
+  --btn-primary-border: rgba(147, 197, 253, 0.55);
+  --btn-accent-bg: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+  --btn-accent-text: #ffffff;
+  --btn-accent-border: rgba(191, 219, 254, 0.7);
+  --tab-active-bg: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
+  --tab-active-text: #ffffff;
+  --tab-active-border: rgba(147, 197, 253, 0.65);
+}
+.dark body[data-section="khatma"] {
+  --canvas-bg: #051126;
+  --canvas-glow-1: rgba(37, 99, 235, 0.34);
+  --canvas-glow-2: rgba(56, 189, 248, 0.18);
+  --surface-card: #0a1b38;
+  --surface-card-alt: #0e2447;
+  --surface-soft: #142f59;
+  --surface-header: rgba(5, 17, 38, 0.93);
+  --text-main: #eef5ff;
+  --text-muted: #b6ccef;
+  --text-accent: #93c5fd;
+  --border-gold: rgba(96, 165, 250, 0.24);
+  --border-gold-strong: rgba(147, 197, 253, 0.56);
+}
+body[data-section="khatma"] .section-banner-shell {
+  background: linear-gradient(135deg, #163b87 0%, #0b214f 60%, #05122b 100%) !important;
+  border-radius: 1.5rem !important;
+  border-color: rgba(147, 197, 253, 0.4) !important;
+}
+body[data-section="khatma"] .section-ornament {
+  display: none !important;
+}
+body[data-section="khatma"] .section-banner-pattern {
+  background-image:
+    linear-gradient(to right, rgba(147, 197, 253, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(147, 197, 253, 0.12) 1px, transparent 1px) !important;
+  background-size: 28px 28px !important;
+}
+
+/* 3. AZKAR — Deep Lagoon Teal & Tranquil Aqua Pearl */
+body[data-section="azkar"] {
+  --color-burgundy-950: #041b1e;
+  --color-burgundy-900: #082f34;
+  --color-burgundy-800: #0e464d;
+  --color-burgundy-700: #155e66;
+  --color-brown-950: #071e20;
+  --color-brown-900: #0c2e31;
+  --color-brown-800: #164449;
+  --color-brown-700: #296369;
+  --color-cream-50: #f3fbfa;
+  --color-cream-100: #e7f6f4;
+  --color-cream-200: #d1ebe8;
+  --color-cream-300: #b2dad5;
+  --color-gold-200: #ccfbf1;
+  --color-gold-300: #5eead4;
+  --color-gold-400: #2dd4bf;
+  --color-gold-500: #14b8a6;
+  --color-gold-600: #0d9488;
+  --color-gold-700: #0f766e;
+  --canvas-bg: #ebf6f5;
+  --canvas-glow-1: rgba(20, 184, 166, 0.2);
+  --canvas-glow-2: rgba(13, 148, 136, 0.12);
+  --surface-card: #f6fcfb;
+  --surface-card-alt: #ebf6f4;
+  --surface-soft: #d9eeeb;
+  --surface-header: rgba(235, 246, 245, 0.94);
+  --text-main: #062b2f;
+  --text-muted: #225a60;
+  --text-accent: #0f766e;
+  --border-gold: rgba(13, 148, 136, 0.24);
+  --border-gold-strong: rgba(13, 148, 136, 0.5);
+  --btn-primary-bg: linear-gradient(135deg, #0f766e 0%, #073f44 100%);
+  --btn-primary-text: #e6fffb;
+  --btn-primary-border: rgba(94, 234, 212, 0.45);
+  --btn-accent-bg: linear-gradient(135deg, #2dd4bf 0%, #0d9488 100%);
+  --btn-accent-text: #042528;
+  --btn-accent-border: rgba(153, 246, 228, 0.7);
+  --tab-active-bg: linear-gradient(135deg, #0d9488 0%, #0c4d52 100%);
+  --tab-active-text: #ffffff;
+  --tab-active-border: rgba(94, 234, 212, 0.58);
+}
+.dark body[data-section="azkar"] {
+  --canvas-bg: #04191b;
+  --canvas-glow-1: rgba(20, 184, 166, 0.3);
+  --canvas-glow-2: rgba(45, 212, 191, 0.14);
+  --surface-card: #08282b;
+  --surface-card-alt: #0b3337;
+  --surface-soft: #114247;
+  --surface-header: rgba(4, 25, 27, 0.93);
+  --text-main: #ebfbf9;
+  --text-muted: #a6dbd6;
+  --text-accent: #5eead4;
+  --border-gold: rgba(45, 212, 191, 0.24);
+  --border-gold-strong: rgba(94, 234, 212, 0.54);
+}
+body[data-section="azkar"] .section-banner-shell {
+  background: linear-gradient(135deg, #0e5a60 0%, #083338 58%, #041c1f 100%) !important;
+  border-color: rgba(94, 234, 212, 0.38) !important;
+}
+
+/* 4. TASBIH — Warm Espresso Oud & Glowing Honey Amber */
+body[data-section="tasbih"] {
+  --color-burgundy-950: #1a0f06;
+  --color-burgundy-900: #2a190b;
+  --color-burgundy-800: #3f2511;
+  --color-burgundy-700: #593518;
+  --color-brown-950: #160c05;
+  --color-brown-900: #26160a;
+  --color-brown-800: #3d2412;
+  --color-brown-700: #663d1e;
+  --color-cream-50: #fdf8f0;
+  --color-cream-100: #f9eedc;
+  --color-cream-200: #f0ddc0;
+  --color-cream-300: #e2c59a;
+  --color-gold-200: #fef3c7;
+  --color-gold-300: #fcd34d;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
+  --color-gold-600: #d97706;
+  --color-gold-700: #b45309;
+  --canvas-bg: #f8efe0;
+  --canvas-glow-1: rgba(245, 158, 11, 0.22);
+  --canvas-glow-2: rgba(180, 83, 9, 0.14);
+  --surface-card: #fffaf2;
+  --surface-card-alt: #f8eedf;
+  --surface-soft: #efe0c7;
+  --surface-header: rgba(248, 239, 224, 0.94);
+  --text-main: #2e1908;
+  --text-muted: #6e421d;
+  --text-accent: #b45309;
+  --border-gold: rgba(217, 119, 6, 0.28);
+  --border-gold-strong: rgba(217, 119, 6, 0.56);
+  --btn-primary-bg: linear-gradient(135deg, #92400e 0%, #451a03 100%);
+  --btn-primary-text: #fef3c7;
+  --btn-primary-border: rgba(251, 191, 36, 0.5);
+  --btn-accent-bg: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  --btn-accent-text: #271204;
+  --btn-accent-border: rgba(254, 243, 199, 0.7);
+  --tab-active-bg: linear-gradient(135deg, #b45309 0%, #6b2f08 100%);
+  --tab-active-text: #fffbeb;
+  --tab-active-border: rgba(252, 211, 77, 0.62);
+}
+.dark body[data-section="tasbih"] {
+  --canvas-bg: #170d05;
+  --canvas-glow-1: rgba(245, 158, 11, 0.28);
+  --canvas-glow-2: rgba(146, 64, 14, 0.34);
+  --surface-card: #241509;
+  --surface-card-alt: #2d1b0c;
+  --surface-soft: #3a2310;
+  --surface-header: rgba(23, 13, 5, 0.93);
+  --text-main: #fef3dc;
+  --text-muted: #e3c295;
+  --text-accent: #fbbf24;
+  --border-gold: rgba(251, 191, 36, 0.24);
+  --border-gold-strong: rgba(252, 211, 77, 0.55);
+}
+body[data-section="tasbih"] .section-banner-shell {
+  background: radial-gradient(ellipse at 20% 50%, #78350f 0%, #2c1607 62%, #170c04 100%) !important;
+  border-color: rgba(251, 191, 36, 0.45) !important;
+}
+
+/* 5. HADITH — Obsidian Library Slate & Antique Brass */
+body[data-section="hadith"] {
+  --color-burgundy-950: #0c0f14;
+  --color-burgundy-900: #151b23;
+  --color-burgundy-800: #1f2833;
+  --color-burgundy-700: #2d3847;
+  --color-brown-950: #0e1217;
+  --color-brown-900: #181f27;
+  --color-brown-800: #252f3b;
+  --color-brown-700: #465465;
+  --color-cream-50: #f6f7f9;
+  --color-cream-100: #eceff2;
+  --color-cream-200: #dce1e7;
+  --color-cream-300: #c2cbd5;
+  --color-gold-200: #f3e8c8;
+  --color-gold-300: #dfc384;
+  --color-gold-400: #c8a65e;
+  --color-gold-500: #a88740;
+  --color-gold-600: #85682a;
+  --color-gold-700: #634c1b;
+  --canvas-bg: #eef0f3;
+  --canvas-glow-1: rgba(71, 85, 105, 0.14);
+  --canvas-glow-2: rgba(168, 135, 64, 0.12);
+  --surface-card: #f8f9fa;
+  --surface-card-alt: #f0f2f5;
+  --surface-soft: #e3e7ec;
+  --surface-header: rgba(238, 240, 243, 0.94);
+  --text-main: #151b23;
+  --text-muted: #425061;
+  --text-accent: #7a5f24;
+  --border-gold: rgba(71, 85, 105, 0.22);
+  --border-gold-strong: rgba(168, 135, 64, 0.5);
+  --btn-primary-bg: linear-gradient(135deg, #273240 0%, #11161d 100%);
+  --btn-primary-text: #f3e8c8;
+  --btn-primary-border: rgba(200, 166, 94, 0.5);
+  --btn-accent-bg: linear-gradient(135deg, #d7b874 0%, #a5833c 100%);
+  --btn-accent-text: #11151b;
+  --btn-accent-border: rgba(243, 232, 200, 0.65);
+  --tab-active-bg: linear-gradient(135deg, #273240 0%, #141a22 100%);
+  --tab-active-text: #ebd49a;
+  --tab-active-border: rgba(200, 166, 94, 0.6);
+}
+.dark body[data-section="hadith"] {
+  --canvas-bg: #0c1015;
+  --canvas-glow-1: rgba(51, 65, 85, 0.36);
+  --canvas-glow-2: rgba(168, 135, 64, 0.12);
+  --surface-card: #141a22;
+  --surface-card-alt: #19212b;
+  --surface-soft: #222c39;
+  --surface-header: rgba(12, 16, 21, 0.93);
+  --text-main: #f1f3f6;
+  --text-muted: #b6c1cf;
+  --text-accent: #dfc384;
+  --border-gold: rgba(148, 163, 184, 0.22);
+  --border-gold-strong: rgba(223, 195, 132, 0.48);
+}
+body[data-section="hadith"] .section-banner-shell {
+  background: linear-gradient(135deg, #222c38 0%, #141a22 58%, #0b0f14 100%) !important;
+  border-radius: 1rem !important;
+  border-color: rgba(223, 195, 132, 0.36) !important;
+}
+body[data-section="hadith"] .section-ornament {
+  display: none !important;
+}
+body[data-section="hadith"] .section-banner-pattern {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(223, 195, 132, 0.08) 0px,
+    rgba(223, 195, 132, 0.08) 1px,
+    transparent 1px,
+    transparent 20px
+  ) !important;
+}
+
+/* 6. DUAS — Deep Plum Velvet & Soft Rose Quartz / Lilac */
+body[data-section="duas"] {
+  --color-burgundy-950: #1a0819;
+  --color-burgundy-900: #2a0f29;
+  --color-burgundy-800: #3f183d;
+  --color-burgundy-700: #592356;
+  --color-brown-950: #1a0a1a;
+  --color-brown-900: #2a132a;
+  --color-brown-800: #401e40;
+  --color-brown-700: #693668;
+  --color-cream-50: #fcf5fb;
+  --color-cream-100: #f7e9f5;
+  --color-cream-200: #edd5ea;
+  --color-cream-300: #dbb7d7;
+  --color-gold-200: #fae8ff;
+  --color-gold-300: #f0abfc;
+  --color-gold-400: #e879f9;
+  --color-gold-500: #c026d3;
+  --color-gold-600: #a21caf;
+  --color-gold-700: #86198f;
+  --canvas-bg: #f6ecf5;
+  --canvas-glow-1: rgba(217, 70, 239, 0.16);
+  --canvas-glow-2: rgba(244, 114, 182, 0.14);
+  --surface-card: #fcf7fb;
+  --surface-card-alt: #f5ebf4;
+  --surface-soft: #ebdceb;
+  --surface-header: rgba(246, 236, 245, 0.94);
+  --text-main: #2e0f2d;
+  --text-muted: #693267;
+  --text-accent: #86198f;
+  --border-gold: rgba(162, 28, 175, 0.22);
+  --border-gold-strong: rgba(162, 28, 175, 0.46);
+  --btn-primary-bg: linear-gradient(135deg, #86198f 0%, #3b0764 100%);
+  --btn-primary-text: #fdf4ff;
+  --btn-primary-border: rgba(240, 171, 252, 0.5);
+  --btn-accent-bg: linear-gradient(135deg, #f0abfc 0%, #c026d3 100%);
+  --btn-accent-text: #2a0729;
+  --btn-accent-border: rgba(250, 232, 255, 0.72);
+  --tab-active-bg: linear-gradient(135deg, #9d174d 0%, #6b21a8 100%);
+  --tab-active-text: #ffffff;
+  --tab-active-border: rgba(245, 208, 254, 0.62);
+}
+.dark body[data-section="duas"] {
+  --canvas-bg: #160718;
+  --canvas-glow-1: rgba(192, 38, 211, 0.28);
+  --canvas-glow-2: rgba(244, 114, 182, 0.2);
+  --surface-card: #230d26;
+  --surface-card-alt: #2b122f;
+  --surface-soft: #3a193f;
+  --surface-header: rgba(22, 7, 24, 0.93);
+  --text-main: #fdf2fc;
+  --text-muted: #e3b8e0;
+  --text-accent: #f0abfc;
+  --border-gold: rgba(232, 121, 249, 0.22);
+  --border-gold-strong: rgba(240, 171, 252, 0.52);
+}
+body[data-section="duas"] .section-banner-shell {
+  background: radial-gradient(ellipse at 85% 20%, #86198f 0%, #3a0f3b 58%, #1a071b 100%) !important;
+  border-color: rgba(240, 171, 252, 0.4) !important;
+}
+
+/* 7. PRAYER — Fajr Horizon Indigo & Warm Dawn Coral */
+body[data-section="prayer"] {
+  --color-burgundy-950: #0a0f24;
+  --color-burgundy-900: #121a3b;
+  --color-burgundy-800: #1c2857;
+  --color-burgundy-700: #283875;
+  --color-brown-950: #12162b;
+  --color-brown-900: #1d2342;
+  --color-brown-800: #2b3461;
+  --color-brown-700: #4c5582;
+  --color-cream-50: #faf8fc;
+  --color-cream-100: #f2f1f9;
+  --color-cream-200: #e3e4f2;
+  --color-cream-300: #cbcee6;
+  --color-gold-200: #ffedd5;
+  --color-gold-300: #fdba74;
+  --color-gold-400: #fb923c;
+  --color-gold-500: #f97316;
+  --color-gold-600: #ea580c;
+  --color-gold-700: #c2410c;
+  --canvas-bg: #eff1f9;
+  --canvas-glow-1: rgba(251, 146, 60, 0.24);
+  --canvas-glow-2: rgba(59, 130, 246, 0.14);
+  --surface-card: #fafaff;
+  --surface-card-alt: #f0f2fa;
+  --surface-soft: #e4e7f5;
+  --surface-header: rgba(239, 241, 249, 0.94);
+  --text-main: #11183a;
+  --text-muted: #3d4873;
+  --text-accent: #c2410c;
+  --border-gold: rgba(234, 88, 12, 0.22);
+  --border-gold-strong: rgba(234, 88, 12, 0.48);
+  --btn-primary-bg: linear-gradient(135deg, #1e2a5c 0%, #c2410c 100%);
+  --btn-primary-text: #fff7ed;
+  --btn-primary-border: rgba(253, 186, 116, 0.5);
+  --btn-accent-bg: linear-gradient(135deg, #fdba74 0%, #ea580c 100%);
+  --btn-accent-text: #1c0c04;
+  --btn-accent-border: rgba(255, 237, 213, 0.72);
+  --tab-active-bg: linear-gradient(135deg, #1e2a5c 0%, #9a3412 100%);
+  --tab-active-text: #ffedd5;
+  --tab-active-border: rgba(251, 146, 60, 0.62);
+}
+.dark body[data-section="prayer"] {
+  --canvas-bg: #090e22;
+  --canvas-glow-1: rgba(249, 115, 22, 0.26);
+  --canvas-glow-2: rgba(79, 70, 229, 0.28);
+  --surface-card: #111938;
+  --surface-card-alt: #162047;
+  --surface-soft: #1f2b59;
+  --surface-header: rgba(9, 14, 34, 0.93);
+  --text-main: #f4f5ff;
+  --text-muted: #c2c8e8;
+  --text-accent: #fdba74;
+  --border-gold: rgba(251, 146, 60, 0.22);
+  --border-gold-strong: rgba(253, 186, 116, 0.54);
+}
+body[data-section="prayer"] .section-banner-shell {
+  background: linear-gradient(140deg, #182352 0%, #3d2445 55%, #8f3a22 100%) !important;
+  border-color: rgba(253, 186, 116, 0.45) !important;
+}
+
+/* 8. TASKS — Crisp Forest Olive & Fresh Sage Lime */
+body[data-section="tasks"] {
+  --color-burgundy-950: #0c170f;
+  --color-burgundy-900: #142619;
+  --color-burgundy-800: #1e3825;
+  --color-burgundy-700: #2a4f34;
+  --color-brown-950: #0f1a11;
+  --color-brown-900: #192b1c;
+  --color-brown-800: #26402b;
+  --color-brown-700: #3d6143;
+  --color-cream-50: #f7faf4;
+  --color-cream-100: #eef4e9;
+  --color-cream-200: #dfe9d6;
+  --color-cream-300: #c7d9b9;
+  --color-gold-200: #ecfccb;
+  --color-gold-300: #bef264;
+  --color-gold-400: #a3e635;
+  --color-gold-500: #84cc16;
+  --color-gold-600: #65a30d;
+  --color-gold-700: #4d7c0f;
+  --canvas-bg: #f1f6ec;
+  --canvas-glow-1: rgba(132, 204, 22, 0.16);
+  --canvas-glow-2: rgba(22, 101, 52, 0.1);
+  --surface-card: #f9fcf6;
+  --surface-card-alt: #f0f6ea;
+  --surface-soft: #e2ecd8;
+  --surface-header: rgba(241, 246, 236, 0.94);
+  --text-main: #142618;
+  --text-muted: #39593e;
+  --text-accent: #4d7c0f;
+  --border-gold: rgba(101, 163, 13, 0.24);
+  --border-gold-strong: rgba(101, 163, 13, 0.5);
+  --btn-primary-bg: linear-gradient(135deg, #365314 0%, #142618 100%);
+  --btn-primary-text: #ecfccb;
+  --btn-primary-border: rgba(163, 230, 53, 0.5);
+  --btn-accent-bg: linear-gradient(135deg, #a3e635 0%, #65a30d 100%);
+  --btn-accent-text: #111f07;
+  --btn-accent-border: rgba(236, 252, 203, 0.72);
+  --tab-active-bg: linear-gradient(135deg, #3f6212 0%, #1d351d 100%);
+  --tab-active-text: #ecfccb;
+  --tab-active-border: rgba(163, 230, 53, 0.6);
+}
+.dark body[data-section="tasks"] {
+  --canvas-bg: #0b160e;
+  --canvas-glow-1: rgba(101, 163, 13, 0.22);
+  --canvas-glow-2: rgba(21, 128, 61, 0.22);
+  --surface-card: #122316;
+  --surface-card-alt: #172d1c;
+  --surface-soft: #1f3b26;
+  --surface-header: rgba(11, 22, 14, 0.93);
+  --text-main: #f1f8ec;
+  --text-muted: #bdd6b3;
+  --text-accent: #a3e635;
+  --border-gold: rgba(163, 230, 53, 0.2);
+  --border-gold-strong: rgba(190, 242, 100, 0.48);
+}
+body[data-section="tasks"] .section-banner-shell {
+  background: linear-gradient(135deg, #274a24 0%, #162e19 60%, #0b180d 100%) !important;
+  border-radius: 1.25rem !important;
+  border-color: rgba(163, 230, 53, 0.36) !important;
+}
+body[data-section="tasks"] .section-ornament {
+  display: none !important;
+}
+
+/* 9. MY RAMADAN — Twilight Violet & Warm Copper Bronze */
+body[data-section="my_ramadan"] {
+  --color-burgundy-950: #130b20;
+  --color-burgundy-900: #1f1233;
+  --color-burgundy-800: #2e1c4b;
+  --color-burgundy-700: #42286b;
+  --color-brown-950: #170e21;
+  --color-brown-900: #261836;
+  --color-brown-800: #392452;
+  --color-brown-700: #5c3f7a;
+  --color-cream-50: #faf6fc;
+  --color-cream-100: #f3ecf8;
+  --color-cream-200: #e7dbf0;
+  --color-cream-300: #d1bce3;
+  --color-gold-200: #ffedd5;
+  --color-gold-300: #f7b886;
+  --color-gold-400: #ea9155;
+  --color-gold-500: #d97336;
+  --color-gold-600: #b85620;
+  --color-gold-700: #924014;
+  --canvas-bg: #f4eef8;
+  --canvas-glow-1: rgba(126, 34, 206, 0.16);
+  --canvas-glow-2: rgba(234, 145, 85, 0.16);
+  --surface-card: #fbf8fd;
+  --surface-card-alt: #f2eaf7;
+  --surface-soft: #e6d9ef;
+  --surface-header: rgba(244, 238, 248, 0.94);
+  --text-main: #211038;
+  --text-muted: #523573;
+  --text-accent: #9a4313;
+  --border-gold: rgba(217, 115, 54, 0.24);
+  --border-gold-strong: rgba(217, 115, 54, 0.5);
+  --btn-primary-bg: linear-gradient(135deg, #4c1d95 0%, #9a3412 100%);
+  --btn-primary-text: #ffedd5;
+  --btn-primary-border: rgba(247, 184, 134, 0.48);
+  --btn-accent-bg: linear-gradient(135deg, #f7b886 0%, #d97336 100%);
+  --btn-accent-text: #220f05;
+  --btn-accent-border: rgba(255, 237, 213, 0.72);
+  --tab-active-bg: linear-gradient(135deg, #5b21b6 0%, #9a3412 100%);
+  --tab-active-text: #ffedd5;
+  --tab-active-border: rgba(247, 184, 134, 0.62);
+}
+.dark body[data-section="my_ramadan"] {
+  --canvas-bg: #11091d;
+  --canvas-glow-1: rgba(124, 58, 237, 0.3);
+  --canvas-glow-2: rgba(217, 115, 54, 0.22);
+  --surface-card: #1b102c;
+  --surface-card-alt: #231538;
+  --surface-soft: #2f1d4a;
+  --surface-header: rgba(17, 9, 29, 0.93);
+  --text-main: #f6f0fb;
+  --text-muted: #cfb9e6;
+  --text-accent: #f7b886;
+  --border-gold: rgba(234, 145, 85, 0.22);
+  --border-gold-strong: rgba(247, 184, 134, 0.54);
+}
+body[data-section="my_ramadan"] .section-banner-shell {
+  background: linear-gradient(135deg, #3b1c63 0%, #241238 56%, #5c2a18 100%) !important;
+  border-color: rgba(247, 184, 134, 0.44) !important;
+}
+
+/* 10. ACHIEVEMENTS — Jet Obsidian Hall & Champion Gold */
+body[data-section="achievements"] {
+  --color-burgundy-950: #09090b;
+  --color-burgundy-900: #141418;
+  --color-burgundy-800: #202027;
+  --color-burgundy-700: #2e2e38;
+  --color-brown-950: #0c0c0f;
+  --color-brown-900: #18181c;
+  --color-brown-800: #27272e;
+  --color-brown-700: #494954;
+  --color-cream-50: #fcfbf6;
+  --color-cream-100: #f5f3ea;
+  --color-cream-200: #e9e4d3;
+  --color-cream-300: #d4cbb0;
+  --color-gold-200: #fef9c3;
+  --color-gold-300: #fde047;
+  --color-gold-400: #facc15;
+  --color-gold-500: #eab308;
+  --color-gold-600: #ca8a04;
+  --color-gold-700: #a16207;
+  --canvas-bg: #f4f2ec;
+  --canvas-glow-1: rgba(234, 179, 8, 0.2);
+  --canvas-glow-2: rgba(24, 24, 27, 0.1);
+  --surface-card: #fcfbf8;
+  --surface-card-alt: #f3f1e9;
+  --surface-soft: #e8e4d7;
+  --surface-header: rgba(244, 242, 236, 0.94);
+  --text-main: #141418;
+  --text-muted: #4b4b57;
+  --text-accent: #a16207;
+  --border-gold: rgba(202, 138, 4, 0.28);
+  --border-gold-strong: rgba(202, 138, 4, 0.58);
+  --btn-primary-bg: linear-gradient(135deg, #18181b 0%, #3f3f46 100%);
+  --btn-primary-text: #fde047;
+  --btn-primary-border: rgba(250, 204, 21, 0.55);
+  --btn-accent-bg: linear-gradient(135deg, #fde047 0%, #ca8a04 100%);
+  --btn-accent-text: #141418;
+  --btn-accent-border: rgba(254, 249, 195, 0.78);
+  --tab-active-bg: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+  --tab-active-text: #fde047;
+  --tab-active-border: rgba(250, 204, 21, 0.7);
+}
+.dark body[data-section="achievements"] {
+  --canvas-bg: #08080a;
+  --canvas-glow-1: rgba(234, 179, 8, 0.24);
+  --canvas-glow-2: rgba(63, 63, 70, 0.28);
+  --surface-card: #121216;
+  --surface-card-alt: #18181d;
+  --surface-soft: #22222a;
+  --surface-header: rgba(8, 8, 10, 0.94);
+  --text-main: #faf9f2;
+  --text-muted: #c8c6ba;
+  --text-accent: #facc15;
+  --border-gold: rgba(250, 204, 21, 0.24);
+  --border-gold-strong: rgba(253, 224, 71, 0.58);
+}
+body[data-section="achievements"] .section-banner-shell {
+  background: radial-gradient(ellipse at 15% 20%, rgba(234, 179, 8, 0.28) 0%, #141418 52%, #070709 100%) !important;
+  border-color: rgba(250, 204, 21, 0.52) !important;
+}
+body[data-section="achievements"] .section-ornament {
+  display: none !important;
+}
+
+/* 11. LIVE — Broadcast Midnight Steel & Studio Crimson */
+body[data-section="live"] {
+  --color-burgundy-950: #0c0910;
+  --color-burgundy-900: #17111e;
+  --color-burgundy-800: #261b2f;
+  --color-burgundy-700: #3a2442;
+  --color-brown-950: #0e0a12;
+  --color-brown-900: #1b1322;
+  --color-brown-800: #2b1d33;
+  --color-brown-700: #553b59;
+  --color-cream-50: #fdf5f6;
+  --color-cream-100: #f8eaec;
+  --color-cream-200: #efd6da;
+  --color-cream-300: #deb9c0;
+  --color-gold-200: #ffe4e6;
+  --color-gold-300: #fda4af;
+  --color-gold-400: #fb7185;
+  --color-gold-500: #f43f5e;
+  --color-gold-600: #e11d48;
+  --color-gold-700: #be123c;
+  --canvas-bg: #f6eff0;
+  --canvas-glow-1: rgba(244, 63, 94, 0.16);
+  --canvas-glow-2: rgba(71, 85, 105, 0.12);
+  --surface-card: #fcf8f9;
+  --surface-card-alt: #f5ecee;
+  --surface-soft: #ecdfe2;
+  --surface-header: rgba(246, 239, 240, 0.94);
+  --text-main: #1d101b;
+  --text-muted: #5a3446;
+  --text-accent: #be123c;
+  --border-gold: rgba(225, 29, 72, 0.22);
+  --border-gold-strong: rgba(225, 29, 72, 0.5);
+  --btn-primary-bg: linear-gradient(135deg, #be123c 0%, #4c0519 100%);
+  --btn-primary-text: #fff1f2;
+  --btn-primary-border: rgba(253, 164, 175, 0.5);
+  --btn-accent-bg: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+  --btn-accent-text: #ffffff;
+  --btn-accent-border: rgba(255, 228, 230, 0.72);
+  --tab-active-bg: linear-gradient(135deg, #be123c 0%, #881337 100%);
+  --tab-active-text: #ffffff;
+  --tab-active-border: rgba(253, 164, 175, 0.62);
+}
+.dark body[data-section="live"] {
+  --canvas-bg: #0b080f;
+  --canvas-glow-1: rgba(225, 29, 72, 0.26);
+  --canvas-glow-2: rgba(51, 65, 85, 0.28);
+  --surface-card: #15101c;
+  --surface-card-alt: #1c1525;
+  --surface-soft: #271c33;
+  --surface-header: rgba(11, 8, 15, 0.94);
+  --text-main: #fdf2f4;
+  --text-muted: #dabcc5;
+  --text-accent: #fb7185;
+  --border-gold: rgba(251, 113, 133, 0.22);
+  --border-gold-strong: rgba(253, 164, 175, 0.52);
+}
+body[data-section="live"] .section-banner-shell {
+  background: linear-gradient(135deg, #4c0c21 0%, #1c1324 56%, #0b0910 100%) !important;
+  border-radius: 1rem !important;
+  border-color: rgba(251, 113, 133, 0.44) !important;
+}
+body[data-section="live"] .section-ornament {
+  display: none !important;
+}
+body[data-section="live"] .section-banner-pattern {
+  background-image: radial-gradient(rgba(253, 164, 175, 0.22) 1px, transparent 1px) !important;
+  background-size: 16px 16px !important;
+}
+
+/* 12. NOTIFICATIONS — Cool Steel Navy & Electric Ice Cyan */
+body[data-section="notifications"] {
+  --color-burgundy-950: #051520;
+  --color-burgundy-900: #092234;
+  --color-burgundy-800: #10354f;
+  --color-burgundy-700: #174c70;
+  --color-brown-950: #081824;
+  --color-brown-900: #0f293d;
+  --color-brown-800: #193e59;
+  --color-brown-700: #2e5d7d;
+  --color-cream-50: #f2fafd;
+  --color-cream-100: #e6f5fa;
+  --color-cream-200: #cdebf5;
+  --color-cream-300: #a8d9ea;
+  --color-gold-200: #cffafe;
+  --color-gold-300: #67e8f9;
+  --color-gold-400: #22d3ee;
+  --color-gold-500: #06b6d4;
+  --color-gold-600: #0891b2;
+  --color-gold-700: #0e7490;
+  --canvas-bg: #eaf5fa;
+  --canvas-glow-1: rgba(6, 182, 212, 0.18);
+  --canvas-glow-2: rgba(14, 116, 144, 0.12);
+  --surface-card: #f5fbfd;
+  --surface-card-alt: #eaf5fa;
+  --surface-soft: #d7ecf4;
+  --surface-header: rgba(234, 245, 250, 0.94);
+  --text-main: #072335;
+  --text-muted: #295570;
+  --text-accent: #0e7490;
+  --border-gold: rgba(8, 145, 178, 0.24);
+  --border-gold-strong: rgba(8, 145, 178, 0.52);
+  --btn-primary-bg: linear-gradient(135deg, #0e7490 0%, #0a2d47 100%);
+  --btn-primary-text: #ecfeff;
+  --btn-primary-border: rgba(103, 232, 249, 0.5);
+  --btn-accent-bg: linear-gradient(135deg, #22d3ee 0%, #0891b2 100%);
+  --btn-accent-text: #042129;
+  --btn-accent-border: rgba(207, 250, 254, 0.72);
+  --tab-active-bg: linear-gradient(135deg, #0891b2 0%, #155e75 100%);
+  --tab-active-text: #ffffff;
+  --tab-active-border: rgba(103, 232, 249, 0.6);
+}
+.dark body[data-section="notifications"] {
+  --canvas-bg: #05141f;
+  --canvas-glow-1: rgba(6, 182, 212, 0.28);
+  --canvas-glow-2: rgba(14, 116, 144, 0.24);
+  --surface-card: #092030;
+  --surface-card-alt: #0d2a3f;
+  --surface-soft: #133954;
+  --surface-header: rgba(5, 20, 31, 0.93);
+  --text-main: #ebfbff;
+  --text-muted: #a6d5e6;
+  --text-accent: #67e8f9;
+  --border-gold: rgba(34, 211, 238, 0.22);
+  --border-gold-strong: rgba(103, 232, 249, 0.52);
+}
+body[data-section="notifications"] .section-banner-shell {
+  background: linear-gradient(135deg, #0e4a63 0%, #09283a 58%, #041521 100%) !important;
+  border-radius: 1.25rem !important;
+  border-color: rgba(103, 232, 249, 0.4) !important;
+}
+body[data-section="notifications"] .section-ornament {
+  display: none !important;
+}
+
+/* 13. SETTINGS — Minimalist Architectural Graphite & Mist Blue */
+body[data-section="settings"] {
+  --color-burgundy-950: #0f1114;
+  --color-burgundy-900: #171a1f;
+  --color-burgundy-800: #22262d;
+  --color-burgundy-700: #303640;
+  --color-brown-950: #111317;
+  --color-brown-900: #1b1e24;
+  --color-brown-800: #282d36;
+  --color-brown-700: #4c5563;
+  --color-cream-50: #f9fafb;
+  --color-cream-100: #f1f3f5;
+  --color-cream-200: #e5e8ec;
+  --color-cream-300: #cfd5dc;
+  --color-gold-200: #dbeafe;
+  --color-gold-300: #93c5fd;
+  --color-gold-400: #60a5fa;
+  --color-gold-500: #3b82f6;
+  --color-gold-600: #2563eb;
+  --color-gold-700: #1d4ed8;
+  --canvas-bg: #f0f2f4;
+  --canvas-glow-1: rgba(59, 130, 246, 0.08);
+  --canvas-glow-2: rgba(100, 116, 139, 0.08);
+  --surface-card: #fbfcfc;
+  --surface-card-alt: #f3f4f6;
+  --surface-soft: #e6e9ed;
+  --surface-header: rgba(240, 242, 244, 0.94);
+  --text-main: #181c22;
+  --text-muted: #4e5664;
+  --text-accent: #1d4ed8;
+  --border-gold: rgba(71, 85, 105, 0.2);
+  --border-gold-strong: rgba(59, 130, 246, 0.45);
+  --btn-primary-bg: linear-gradient(135deg, #2b3340 0%, #14181f 100%);
+  --btn-primary-text: #f3f4f6;
+  --btn-primary-border: rgba(148, 163, 184, 0.4);
+  --btn-accent-bg: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+  --btn-accent-text: #ffffff;
+  --btn-accent-border: rgba(191, 219, 254, 0.6);
+  --tab-active-bg: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  --tab-active-text: #ffffff;
+  --tab-active-border: rgba(147, 197, 253, 0.6);
+}
+.dark body[data-section="settings"] {
+  --canvas-bg: #0f1114;
+  --canvas-glow-1: rgba(59, 130, 246, 0.12);
+  --canvas-glow-2: rgba(71, 85, 105, 0.16);
+  --surface-card: #171a20;
+  --surface-card-alt: #1c2027;
+  --surface-soft: #252a33;
+  --surface-header: rgba(15, 17, 20, 0.94);
+  --text-main: #f3f5f8;
+  --text-muted: #aeb6c4;
+  --text-accent: #93c5fd;
+  --border-gold: rgba(148, 163, 184, 0.18);
+  --border-gold-strong: rgba(96, 165, 250, 0.45);
+}
+body[data-section="settings"] .section-banner-shell {
+  background: linear-gradient(135deg, #222730 0%, #15181e 100%) !important;
+  border-radius: 1rem !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+}
+body[data-section="settings"] .section-ornament,
+body[data-section="settings"] .section-banner-pattern {
+  display: none !important;
+}
+body[data-section="settings"] .islamic-lattice-bg {
+  background-image: none !important;
+}
+
+/* 14. PRIVACY POLICY — Executive Navy & Crisp Document White */
+body[data-section="privacy_policy"] {
+  --color-burgundy-950: #07101f;
+  --color-burgundy-900: #0d1c34;
+  --color-burgundy-800: #162c4f;
+  --color-burgundy-700: #214070;
+  --color-brown-950: #0a1424;
+  --color-brown-900: #12223b;
+  --color-brown-800: #1e3557;
+  --color-brown-700: #3d567a;
+  --color-cream-50: #f8fafc;
+  --color-cream-100: #f1f5f9;
+  --color-cream-200: #e2e8f0;
+  --color-cream-300: #cbd5e1;
+  --color-gold-200: #dbeafe;
+  --color-gold-300: #93c5fd;
+  --color-gold-400: #60a5fa;
+  --color-gold-500: #3b82f6;
+  --color-gold-600: #2563eb;
+  --color-gold-700: #1d4ed8;
+  --canvas-bg: #f1f5f9;
+  --canvas-glow-1: rgba(30, 64, 175, 0.08);
+  --canvas-glow-2: rgba(59, 130, 246, 0.08);
+  --surface-card: #ffffff;
+  --surface-card-alt: #f8fafc;
+  --surface-soft: #e2e8f0;
+  --surface-header: rgba(241, 245, 249, 0.94);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-accent: #1d4ed8;
+  --border-gold: rgba(30, 58, 138, 0.16);
+  --border-gold-strong: rgba(37, 99, 235, 0.42);
+  --btn-primary-bg: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+  --btn-primary-text: #ffffff;
+  --btn-primary-border: rgba(96, 165, 250, 0.45);
+  --btn-accent-bg: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  --btn-accent-text: #ffffff;
+  --btn-accent-border: rgba(191, 219, 254, 0.65);
+  --tab-active-bg: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+  --tab-active-text: #ffffff;
+  --tab-active-border: rgba(147, 197, 253, 0.55);
+}
+.dark body[data-section="privacy_policy"] {
+  --canvas-bg: #08101e;
+  --canvas-glow-1: rgba(37, 99, 235, 0.2);
+  --canvas-glow-2: rgba(15, 23, 42, 0.3);
+  --surface-card: #0e1a30;
+  --surface-card-alt: #13223d;
+  --surface-soft: #1b2f52;
+  --surface-header: rgba(8, 16, 30, 0.94);
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+  --text-accent: #93c5fd;
+  --border-gold: rgba(96, 165, 250, 0.2);
+  --border-gold-strong: rgba(147, 197, 253, 0.48);
+}
+body[data-section="privacy_policy"] .section-banner-shell {
+  background: linear-gradient(135deg, #172f5c 0%, #0d1b36 100%) !important;
+  border-radius: 1rem !important;
+  border-color: rgba(147, 197, 253, 0.3) !important;
+}
+body[data-section="privacy_policy"] .section-ornament,
+body[data-section="privacy_policy"] .section-banner-pattern {
+  display: none !important;
+}
+body[data-section="privacy_policy"] .islamic-lattice-bg {
+  background-image: none !important;
+}
+
+/* ===== Distinct Fonts, Patterns & Card Geometry Per Section ===== */
+body[data-section="khatma"],
+body[data-section="tasks"],
+body[data-section="live"],
+body[data-section="notifications"],
+body[data-section="settings"],
+body[data-section="privacy_policy"],
+body[data-section="achievements"],
+body[data-section="prayer"] {
+  font-family: "Readex Pro", "Cairo", system-ui, -apple-system, sans-serif;
+}
+
+body[data-section="khatma"] .font-display,
+body[data-section="tasks"] .font-display,
+body[data-section="live"] .font-display,
+body[data-section="notifications"] .font-display,
+body[data-section="settings"] .font-display,
+body[data-section="privacy_policy"] .font-display,
+body[data-section="achievements"] .font-display,
+body[data-section="prayer"] .font-display {
+  font-family: "Readex Pro", "Cairo", system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+/* Distinctive surface textures replacing warm gold lattice on non-gold worlds */
+body[data-section="khatma"] .islamic-lattice-bg {
+  background-image:
+    linear-gradient(to right, rgba(96, 165, 250, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 165, 250, 0.08) 1px, transparent 1px) !important;
+  background-size: 26px 26px !important;
+}
+
+body[data-section="azkar"] .islamic-lattice-bg {
+  background-image: radial-gradient(rgba(45, 212, 191, 0.14) 1px, transparent 1px) !important;
+  background-size: 22px 22px !important;
+}
+
+body[data-section="tasbih"] .islamic-lattice-bg {
+  background-image: radial-gradient(rgba(251, 191, 36, 0.12) 1.2px, transparent 1.2px) !important;
+  background-size: 28px 28px !important;
+}
+
+body[data-section="hadith"] .islamic-lattice-bg {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(200, 166, 94, 0.06) 0px,
+    rgba(200, 166, 94, 0.06) 1px,
+    transparent 1px,
+    transparent 24px
+  ) !important;
+}
+
+body[data-section="duas"] .islamic-lattice-bg {
+  background-image: radial-gradient(ellipse at top left, rgba(232, 121, 249, 0.12) 0%, transparent 55%) !important;
+  background-size: 100% 100% !important;
+}
+
+body[data-section="prayer"] .islamic-lattice-bg {
+  background-image: linear-gradient(180deg, rgba(251, 146, 60, 0.08) 0%, transparent 65%) !important;
+  background-size: 100% 100% !important;
+}
+
+body[data-section="tasks"] .islamic-lattice-bg {
+  background-image: none !important;
+}
+
+body[data-section="live"] .islamic-lattice-bg {
+  background-image: radial-gradient(rgba(251, 113, 133, 0.14) 1px, transparent 1px) !important;
+  background-size: 18px 18px !important;
+}
+
+body[data-section="notifications"] .islamic-lattice-bg {
+  background-image: none !important;
+}
+
+body[data-section="achievements"] .islamic-lattice-bg {
+  background-image: linear-gradient(135deg, rgba(250, 204, 21, 0.08) 0%, transparent 55%) !important;
+  background-size: 100% 100% !important;
+}
+
+body[data-section="my_ramadan"] .islamic-lattice-bg {
+  background-image: radial-gradient(ellipse at top right, rgba(234, 145, 85, 0.1) 0%, transparent 55%) !important;
+  background-size: 100% 100% !important;
+}
+
+body[data-section="quran"] .islamic-lattice-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2325a176' stroke-opacity='0.11' stroke-width='0.8'%3E%3Cpath d='M36 4 L44 28 L68 36 L44 44 L36 68 L28 44 L4 36 L28 28 Z'/%3E%3Cpath d='M16 16 L56 16 L56 56 L16 56 Z' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-size: 72px 72px !important;
+}
+
+/* Distinct crisp corner geometry for modern utility sections */
+body[data-section="hadith"] .heritage-card,
+body[data-section="hadith"] .heritage-card-elevated,
+body[data-section="privacy_policy"] .heritage-card,
+body[data-section="settings"] .heritage-card {
+  border-radius: 0.9rem;
+}
+
+body[data-section="azkar"] .heritage-card,
+body[data-section="duas"] .heritage-card,
+body[data-section="tasbih"] .heritage-card {
+  border-radius: 1.5rem;
+}
+
+body[data-section="live"] .heritage-card,
+body[data-section="live"] .heritage-card-elevated {
+  border-radius: 0.85rem;
+}
+
+
+

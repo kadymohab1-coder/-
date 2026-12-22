@@ -1,0 +1,196 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['ownerId', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.displayName is string
+        && data.displayName.size() <= 120
+        && data.email is string
+        && data.email.size() <= 200
+        && data.email == request.auth.token.email
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLastRead(data) {
+      return data == null
+        || (
+          data is map
+          && data.keys().hasAll(['surahNumber', 'surahName', 'ayahNumber', 'totalAyahs', 'updatedAt'])
+          && data.keys().hasOnly(['surahNumber', 'surahName', 'ayahNumber', 'totalAyahs', 'updatedAt'])
+          && data.surahNumber is number
+          && data.surahNumber >= 1 && data.surahNumber <= 114
+          && data.surahName is string && data.surahName.size() <= 100
+          && data.ayahNumber is number && data.ayahNumber >= 1 && data.ayahNumber <= 300
+          && data.totalAyahs is number && data.totalAyahs >= 1 && data.totalAyahs <= 300
+          && data.updatedAt is string && data.updatedAt.size() <= 64
+        );
+    }
+
+    function isValidAchievements(data) {
+      return data == null
+        || (
+          data is map
+          && data.keys().hasAll(['unlockedIds', 'quranReadDates', 'activeDates', 'celebratedIds'])
+          && data.keys().hasOnly(['unlockedIds', 'quranReadDates', 'activeDates', 'celebratedIds'])
+          && data.unlockedIds is list && data.unlockedIds.size() <= 30
+          && (data.unlockedIds.size() == 0 || data.unlockedIds[0] is string)
+          && data.quranReadDates is list && data.quranReadDates.size() <= 120
+          && (data.quranReadDates.size() == 0 || data.quranReadDates[0] is string)
+          && data.activeDates is list && data.activeDates.size() <= 120
+          && (data.activeDates.size() == 0 || data.activeDates[0] is string)
+          && data.celebratedIds is list && data.celebratedIds.size() <= 30
+          && (data.celebratedIds.size() == 0 || data.celebratedIds[0] is string)
+        );
+    }
+
+    function isValidSyncState(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'theme',
+          'fontSize',
+          'cityId',
+          'methodId',
+          'surahBookmarks',
+          'ayahBookmarks',
+          'azkarFavorites',
+          'duaFavorites',
+          'hadithFavorites',
+          'khatmaPlans',
+          'activeKhatmaId',
+          'tasks',
+          'tasbihSessions',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'theme',
+          'fontSize',
+          'cityId',
+          'methodId',
+          'surahBookmarks',
+          'ayahBookmarks',
+          'azkarFavorites',
+          'duaFavorites',
+          'hadithFavorites',
+          'khatmaPlans',
+          'activeKhatmaId',
+          'tasks',
+          'tasbihSessions',
+          'lastRead',
+          'achievements',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.theme is string
+        && data.theme in ['dark', 'light']
+        && data.fontSize is number && data.fontSize >= 16 && data.fontSize <= 48
+        && data.cityId is string && data.cityId.size() <= 64 && data.cityId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.methodId is number && data.methodId >= 0 && data.methodId <= 99
+        && data.surahBookmarks is list && data.surahBookmarks.size() <= 114
+        && (data.surahBookmarks.size() == 0 || data.surahBookmarks[0] is number)
+        && data.ayahBookmarks is list && data.ayahBookmarks.size() <= 100
+        && data.azkarFavorites is list && data.azkarFavorites.size() <= 100
+        && (data.azkarFavorites.size() == 0 || data.azkarFavorites[0] is string)
+        && data.duaFavorites is list && data.duaFavorites.size() <= 100
+        && (data.duaFavorites.size() == 0 || data.duaFavorites[0] is string)
+        && data.hadithFavorites is list && data.hadithFavorites.size() <= 100
+        && data.khatmaPlans is list && data.khatmaPlans.size() <= 10
+        && data.activeKhatmaId is string && data.activeKhatmaId.size() <= 128 && data.activeKhatmaId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.tasks is list && data.tasks.size() <= 100
+        && data.tasbihSessions is list && data.tasbihSessions.size() <= 100
+        && (!('lastRead' in data) || isValidLastRead(data.lastRead))
+        && (!('achievements' in data) || isValidAchievements(data.achievements))
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId}/private/{docId} {
+      allow get: if isValidId(userId) && docId == 'profile' && isOwner(userId);
+      allow create: if isValidId(userId)
+        && docId == 'profile'
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && docId == 'profile'
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'updatedAt']);
+      allow delete: if isValidId(userId) && docId == 'profile' && isOwner(userId);
+    }
+
+    match /users/{userId}/sync/{docId} {
+      allow get: if isValidId(userId) && docId == 'state' && isOwner(userId);
+      allow create: if isValidId(userId)
+        && docId == 'state'
+        && isOwner(userId)
+        && isValidSyncState(incoming(), userId)
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && docId == 'state'
+        && isOwner(userId)
+        && isValidSyncState(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'theme',
+          'fontSize',
+          'cityId',
+          'methodId',
+          'surahBookmarks',
+          'ayahBookmarks',
+          'azkarFavorites',
+          'duaFavorites',
+          'hadithFavorites',
+          'khatmaPlans',
+          'activeKhatmaId',
+          'tasks',
+          'tasbihSessions',
+          'lastRead',
+          'achievements',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && docId == 'state' && isOwner(userId);
+    }
+  }
+}

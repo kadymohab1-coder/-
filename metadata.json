@@ -1,0 +1,6 @@
+{
+  "name": "NOOR RAMADAN",
+  "description": "موقع نور رمضان بتصميم إسلامي تراثي عربي يضم القرآن الكريم والأذكار ومواقيت الصلاة والمهام اليومية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

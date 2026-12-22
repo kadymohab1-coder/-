@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile stored under the owning user's path.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Display name from Google account."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200,
+          "description": "Verified email address of the owner."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["ownerId", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "UserSyncState": {
+      "title": "UserSyncState",
+      "description": "Synchronized personal Ramadan preferences, bookmarks, Khatma plans, tasks, and favorites.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the document owner."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["dark", "light"],
+          "description": "Selected visual theme."
+        },
+        "fontSize": {
+          "type": "number",
+          "description": "Quran reading font size in pixels."
+        },
+        "cityId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Selected city preset ID."
+        },
+        "methodId": {
+          "type": "number",
+          "description": "Prayer time calculation method ID."
+        },
+        "surahBookmarks": {
+          "type": "array",
+          "description": "Bookmarked Surah numbers (max 114)."
+        },
+        "ayahBookmarks": {
+          "type": "array",
+          "description": "Bookmarked Ayah objects (max 100)."
+        },
+        "azkarFavorites": {
+          "type": "array",
+          "description": "Favorite Azkar IDs (max 100)."
+        },
+        "duaFavorites": {
+          "type": "array",
+          "description": "Favorite Dua IDs (max 100)."
+        },
+        "hadithFavorites": {
+          "type": "array",
+          "description": "Favorite Hadith items (max 100)."
+        },
+        "khatmaPlans": {
+          "type": "array",
+          "description": "User Khatma plans (max 10)."
+        },
+        "activeKhatmaId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Currently selected Khatma plan ID."
+        },
+        "tasks": {
+          "type": "array",
+          "description": "Daily Ramadan task checklist (max 100)."
+        },
+        "tasbihSessions": {
+          "type": "array",
+          "description": "Saved Tasbih sessions (max 100)."
+        },
+        "lastRead": {
+          "type": "object",
+          "description": "Last read Surah and Ayah position or null."
+        },
+        "achievements": {
+          "type": "object",
+          "description": "Bounded unlocked achievement IDs, celebrated IDs, and local reading/activity date keys."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest sync."
+        }
+      },
+      "required": [
+        "ownerId",
+        "theme",
+        "fontSize",
+        "cityId",
+        "methodId",
+        "surahBookmarks",
+        "ayahBookmarks",
+        "azkarFavorites",
+        "duaFavorites",
+        "hadithFavorites",
+        "khatmaPlans",
+        "activeKhatmaId",
+        "tasks",
+        "tasbihSessions",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/profile": {
+      "schema": {"$ref": "#/entities/UserProfile"},
+      "description": "Private authenticated user profile readable and writable only by the owner."
+    },
+    "/users/{userId}/sync/state": {
+      "schema": {"$ref": "#/entities/UserSyncState"},
+      "description": "Private cloud-synced Ramadan data document readable and writable only by the owner."
+    }
+  }
+}

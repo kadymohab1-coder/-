@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">نور رمضان</string>
+    <string name="title_activity_main">نور رمضان</string>
+    <string name="package_name">studio.ai.noorramadan</string>
+    <string name="custom_url_scheme">studio.ai.noorramadan</string>
+</resources>

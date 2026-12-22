@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "bankVersion": "1.0.0",
+  "updatedAt": "2026-12-21",
+  "totalQuestions": 858,
+  "categories": [
+    {
+      "id": "quran",
+      "nameAr": "القرآن الكريم وعلومه",
+      "nameEn": "Quran & Its Sciences",
+      "descriptionAr": "السور والآيات وأسباب النزول والتجويد وعلوم القرآن.",
+      "file": "categories/quran.json",
+      "count": 316,
+      "difficultyCounts": {
+        "easy": 106,
+        "medium": 116,
+        "hard": 94
+      }
+    },
+    {
+      "id": "prophets",
+      "nameAr": "الأنبياء والرسل",
+      "nameEn": "Prophets & Messengers",
+      "descriptionAr": "سير الأنبياء والرسل الكرام عليهم السلام ودعوتهم.",
+      "file": "categories/prophets.json",
+      "count": 85,
+      "difficultyCounts": {
+        "easy": 34,
+        "medium": 34,
+        "hard": 17
+      }
+    },
+    {
+      "id": "seerah",
+      "nameAr": "السيرة النبوية",
+      "nameEn": "Prophetic Biography",
+      "descriptionAr": "حياة النبي صلى الله عليه وسلم ومغازيه والهجرة النبوية.",
+      "file": "categories/seerah.json",
+      "count": 75,
+      "difficultyCounts": {
+        "easy": 29,
+        "medium": 31,
+        "hard": 15
+      }
+    },
+    {
+      "id": "sahaba",
+      "nameAr": "الصحابة والصحابيات",
+      "nameEn": "Companions of the Prophet",
+      "descriptionAr": "مناقب وألقاب ومواقف الصحابة والصحابيات رضي الله عنهم.",
+      "file": "categories/sahaba.json",
+      "count": 61,
+      "difficultyCounts": {
+        "easy": 24,
+        "medium": 26,
+        "hard": 11
+      }
+    },
+    {
+      "id": "hadith",
+      "nameAr": "الأحاديث النبوية",
+      "nameEn": "Prophetic Hadiths",
+      "descriptionAr": "الحديث الشريف ومصادره الصحيحة ومعانيه الثابتة.",
+      "file": "categories/hadith.json",
+      "count": 57,
+      "difficultyCounts": {
+        "easy": 24,
+        "medium": 22,
+        "hard": 11
+      }
+    },
+    {
+      "id": "fiqh",
+      "nameAr": "العبادات والفقه",
+      "nameEn": "Worship & Fiqh",
+      "descriptionAr": "أحكام الطهارة والصلاة والزكاة والحج المتفق عليها.",
+      "file": "categories/fiqh.json",
+      "count": 57,
+      "difficultyCounts": {
+        "easy": 25,
+        "medium": 22,
+        "hard": 10
+      }
+    },
+    {
+      "id": "ramadan",
+      "nameAr": "شهر رمضان والصيام",
+      "nameEn": "Ramadan & Fasting",
+      "descriptionAr": "فضائل رمضان وأحكام الصيام والقيام وزكاة الفطر.",
+      "file": "categories/ramadan.json",
+      "count": 53,
+      "difficultyCounts": {
+        "easy": 23,
+        "medium": 21,
+        "hard": 9
+      }
+    },
+    {
+      "id": "quran_stories",
+      "nameAr": "قصص القرآن",
+      "nameEn": "Quranic Stories",
+      "descriptionAr": "القصص والعبر الواردة في كتاب الله العزيز.",
+      "file": "categories/quran_stories.json",
+      "count": 44,
+      "difficultyCounts": {
+        "easy": 17,
+        "medium": 18,
+        "hard": 9
+      }
+    },
+    {
+      "id": "history",
+      "nameAr": "التاريخ الإسلامي",
+      "nameEn": "Islamic History",
+      "descriptionAr": "الخلافة الراشدة والدول الإسلامية والفتوحات والعلماء.",
+      "file": "categories/history.json",
+      "count": 55,
+      "difficultyCounts": {
+        "easy": 21,
+        "medium": 24,
+        "hard": 10
+      }
+    },
+    {
+      "id": "general",
+      "nameAr": "المعلومات الإسلامية العامة",
+      "nameEn": "General Islamic Knowledge",
+      "descriptionAr": "العقيدة والأخلاق والأماكن المقدسة والمعارف الإسلامية المتنوعة.",
+      "file": "categories/general.json",
+      "count": 55,
+      "difficultyCounts": {
+        "easy": 24,
+        "medium": 21,
+        "hard": 10
+      }
+    }
+  ]
+}
